@@ -1,0 +1,23 @@
+[
+  {"id":"delhi_in","name":"New Delhi","regionLabel":"DL","countryCode":"IN","regionCode":"IN-DL","latitude":28.6139,"longitude":77.2090,"zoneId":"Asia/Kolkata"},
+  {"id":"mumbai_in","name":"Mumbai","regionLabel":"MH","countryCode":"IN","regionCode":"IN-MH","latitude":19.0760,"longitude":72.8777,"zoneId":"Asia/Kolkata"},
+  {"id":"bengaluru_in","name":"Bengaluru","regionLabel":"KA","countryCode":"IN","regionCode":"IN-KA","latitude":12.9716,"longitude":77.5946,"zoneId":"Asia/Kolkata"},
+  {"id":"chennai_in","name":"Chennai","regionLabel":"TN","countryCode":"IN","regionCode":"IN-TN","latitude":13.0827,"longitude":80.2707,"zoneId":"Asia/Kolkata"},
+  {"id":"kolkata_in","name":"Kolkata","regionLabel":"WB","countryCode":"IN","regionCode":"IN-WB","latitude":22.5726,"longitude":88.3639,"zoneId":"Asia/Kolkata"},
+  {"id":"hyderabad_in","name":"Hyderabad","regionLabel":"TS","countryCode":"IN","regionCode":"IN-TS","latitude":17.3850,"longitude":78.4867,"zoneId":"Asia/Kolkata"},
+  {"id":"pune_in","name":"Pune","regionLabel":"MH","countryCode":"IN","regionCode":"IN-MH","latitude":18.5204,"longitude":73.8567,"zoneId":"Asia/Kolkata"},
+  {"id":"ahmedabad_in","name":"Ahmedabad","regionLabel":"GJ","countryCode":"IN","regionCode":"IN-GJ","latitude":23.0225,"longitude":72.5714,"zoneId":"Asia/Kolkata"},
+  {"id":"jaipur_in","name":"Jaipur","regionLabel":"RJ","countryCode":"IN","regionCode":"IN-RJ","latitude":26.9124,"longitude":75.7873,"zoneId":"Asia/Kolkata"},
+  {"id":"chandigarh_in","name":"Chandigarh","regionLabel":"CH","countryCode":"IN","regionCode":"IN-CH","latitude":30.7333,"longitude":76.7794,"zoneId":"Asia/Kolkata"},
+  {"id":"gurugram_in","name":"Gurugram","regionLabel":"HR","countryCode":"IN","regionCode":"IN-HR","latitude":28.4595,"longitude":77.0266,"zoneId":"Asia/Kolkata"},
+  {"id":"lucknow_in","name":"Lucknow","regionLabel":"UP","countryCode":"IN","regionCode":"IN-UP","latitude":26.8467,"longitude":80.9462,"zoneId":"Asia/Kolkata"},
+  {"id":"varanasi_in","name":"Varanasi","regionLabel":"UP","countryCode":"IN","regionCode":"IN-UP","latitude":25.3176,"longitude":82.9739,"zoneId":"Asia/Kolkata"},
+  {"id":"amritsar_in","name":"Amritsar","regionLabel":"PB","countryCode":"IN","regionCode":"IN-PB","latitude":31.6340,"longitude":74.8723,"zoneId":"Asia/Kolkata"},
+  {"id":"surat_in","name":"Surat","regionLabel":"GJ","countryCode":"IN","regionCode":"IN-GJ","latitude":21.1702,"longitude":72.8311,"zoneId":"Asia/Kolkata"},
+  {"id":"bhopal_in","name":"Bhopal","regionLabel":"MP","countryCode":"IN","regionCode":"IN-MP","latitude":23.2599,"longitude":77.4126,"zoneId":"Asia/Kolkata"},
+  {"id":"ujjain_in","name":"Ujjain","regionLabel":"MP","countryCode":"IN","regionCode":"IN-MP","latitude":23.1765,"longitude":75.7885,"zoneId":"Asia/Kolkata"},
+  {"id":"patna_in","name":"Patna","regionLabel":"BR","countryCode":"IN","regionCode":"IN-BR","latitude":25.5941,"longitude":85.1376,"zoneId":"Asia/Kolkata"},
+  {"id":"bhubaneswar_in","name":"Bhubaneswar","regionLabel":"OD","countryCode":"IN","regionCode":"IN-OD","latitude":20.2961,"longitude":85.8245,"zoneId":"Asia/Kolkata"},
+  {"id":"kochi_in","name":"Kochi","regionLabel":"KL","countryCode":"IN","regionCode":"IN-KL","latitude":9.9312,"longitude":76.2673,"zoneId":"Asia/Kolkata"},
+  {"id":"guwahati_in","name":"Guwahati","regionLabel":"AS","countryCode":"IN","regionCode":"IN-AS","latitude":26.1445,"longitude":91.7362,"zoneId":"Asia/Kolkata"}
+]

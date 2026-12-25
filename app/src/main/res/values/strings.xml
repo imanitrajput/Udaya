@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Udaya</string>
+    <string name="app_full_title">Udaya Panchannam</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_holidays">Holidays</string>
+
+    <!-- Status -->
+    <string name="status_synced">Synced</string>
+    <string name="status_cached">Cached</string>
+    <string name="status_local">Local</string>
+
+    <!-- Common -->
+    <string name="sunrise">Sunrise</string>
+    <string name="sunset">Sunset</string>
+    <string name="moonrise">Moonrise</string>
+    <string name="moonset">Moonset</string>
+    <string name="moon_timings">Moon Timings</string>
+    <string name="no_moon_event">—</string>
+    <string name="nakshatra">Nakshatra</string>
+    <string name="yoga">Yoga</string>
+    <string name="rahu_kaal">Rahu Kaal</string>
+    <string name="rahu_kaal_hint">Avoid new starts</string>
+    <string name="abhijit_muhurat">Abhijit Muhurat</string>
+    <string name="abhijit_hint">Auspicious window</string>
+    <string name="brahma_muhurta">Brahma Muhurta</string>
+    <string name="pratah_sandhya">Pratah Sandhya</string>
+    <string name="panchang_details">Panchang Details</string>
+    <string name="observances_holidays">Observances &amp; Holidays</string>
+    <string name="upcoming_festivals_fasts">Upcoming Festivals &amp; Fasts</string>
+    <string name="today_label">Today</string>
+    <string name="tomorrow_label">Tomorrow</string>
+    <string name="jump_to_today">Today</string>
+    <string name="major_festival_legend">Major</string>
+    <string name="view_all">View all</string>
+    <string name="ends_at">Ends %1$s</string>
+    <string name="ends_today_next">Ends at %1$s · Next: %2$s</string>
+    <string name="waxing_percent">%1$d%% Waxing</string>
+    <string name="waning_percent">%1$d%% Waning</string>
+    <string name="vikram_shaka">Vikram Samvat %1$d · Shaka %2$d</string>
+    <string name="adhika_prefix">Adhika %1$s</string>
+    <string name="purnimanta">Purnimanta</string>
+    <string name="amanta">Amanta</string>
+    <string name="paksha_shukla">Shukla Paksha</string>
+    <string name="paksha_krishna">Krishna Paksha</string>
+    <string name="paksha_shukla_short">Shukla</string>
+    <string name="paksha_krishna_short">Krishna</string>
+    <string name="no_observances">No observances scheduled for this day.</string>
+    <string name="month_unit">Month</string>
+
+    <!-- Holidays Screen -->
+    <string name="holidays_title">Holidays &amp; Vrats</string>
+    <string name="holidays_search_hint">Search Diwali, Ekadashi, Lohri…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_vrat">Hindu Vrats</string>
+    <string name="filter_festival">Festivals</string>
+    <string name="filter_india">India</string>
+    <string name="filter_regional">Regional</string>
+    <string name="filter_global">Public</string>
+    <string name="badge_vrat">Hindu Vrat</string>
+    <string name="badge_festival">Festival</string>
+    <string name="badge_india">India</string>
+    <string name="badge_regional">Regional</string>
+    <string name="badge_global">Public</string>
+    <string name="holidays_empty">No matching observances found.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_widgets">Widgets</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_desc">Home screen widgets follow the app language by default.</string>
+    <string name="settings_location_section">Location &amp; Calendar System</string>
+    <string name="settings_current_city">Current City</string>
+    <string name="settings_change">Change</string>
+    <string name="settings_auto_detect">Use approximate location</string>
+    <string name="settings_lunar_convention">Lunar Month Convention</string>
+    <string name="settings_sunrise_convention">Sunrise Calculation</string>
+    <string name="sunrise_upper_limb">Upper limb (standard)</string>
+    <string name="sunrise_disk_center">Disk center (traditional)</string>
+    <string name="settings_sync_title">Hybrid Online Sync</string>
+    <string name="settings_sync_desc">Syncs public holidays with automatic offline Jean Meeus fallback.</string>
+    <string name="settings_sync_now">Sync now</string>
+    <string name="settings_last_synced">Last synced: %1$s · 100%% Ad-free</string>
+    <string name="settings_never_synced">Offline ready · 100% Ad-free</string>
+    <string name="settings_filters_theme">Holiday Filters &amp; Theme</string>
+    <string name="settings_filter_vrats">Hindu Vrats &amp; Ekadashi</string>
+    <string name="settings_filter_festivals">Hindu Festivals</string>
+    <string name="settings_filter_india">India National Holidays</string>
+    <string name="settings_filter_regional">India Regional Holidays</string>
+    <string name="settings_filter_global">Global &amp; Local Public Holidays</string>
+    <string name="settings_filter_global_desc">Active region: %1$s</string>
+    <string name="settings_dynamic_color">Use dynamic colors</string>
+    <string name="settings_dynamic_color_desc">Match your Material You wallpaper palette</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="city_picker_title">Select City</string>
+    <string name="city_search_hint">Search Indian cities…</string>
+    <string name="saved_location_section">Saved Detected Location</string>
+    <string name="indian_cities_section">Top Indian Cities</string>
+    <string name="location_denied_msg">Location permission denied. Pick an Indian city below.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_desc">Ad-free, privacy-first Hindu Tithi calendar powered by an offline Jean Meeus astronomical engine.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_developer">Built by imanitrajput</string>
+    <string name="about_github">GitHub Profile</string>
+    <string name="about_github_handle">github.com/imanitrajput</string>
+    <string name="about_credits_title">Credits &amp; Open Source</string>
+    <string name="about_credits_body">• License: MIT License (Open Source)\n• Astronomical math: Jean Meeus, Astronomical Algorithms (2nd ed.) &amp; Lahiri ayanamsa\n• Public holiday sync: Nager.Date API (date.nager.at)\n• Libraries: Jetpack Compose, Material 3, Glance, Room, DataStore, WorkManager, Ktor, Kotlinx Serialization, Material Icons</string>
+
+    <!-- Widgets -->
+    <string name="widget_compact_title">Udaya Compact Tithi</string>
+    <string name="widget_compact_desc">2×2 glanceable date, lunar month, and Tithi pill</string>
+    <string name="widget_daily_title">Udaya Daily Panchang</string>
+    <string name="widget_daily_desc">4×2 Tithi, Nakshatra, sunrise/sunset, and observance card</string>
+    <string name="widget_strip_title">Udaya Sun &amp; Moon Strip</string>
+    <string name="widget_strip_desc">4×1 slim bar with lunar phase, Tithi, sunrise, and moonrise</string>
+    <string name="widget_almanac_title">Udaya Almanac &amp; Upcoming</string>
+    <string name="widget_almanac_desc">4×3 full Panchang card with sun/moon timings, Muhurat, and upcoming festivals</string>
+    <string name="widget_preview_title">Home Screen Widgets</string>
+    <string name="widget_preview_subtitle">Jetpack Glance · Material You</string>
+    <string name="widget_bg_label">Widget Background</string>
+    <string name="widget_bg_light">Light</string>
+    <string name="widget_bg_dark">Dark</string>
+    <string name="widget_bg_transparent">Transparent</string>
+    <string name="widget_pin_button">Add to home screen</string>
+    <string name="widget_pin_unsupported">Long-press your home screen to add this widget.</string>
+
+    <!-- Calendar Legend -->
+    <string name="legend_vrats">Vrats</string>
+    <string name="legend_india">India</string>
+    <string name="legend_global">Public</string>
+    <string name="selected_day">Selected Day</string>
+    <string name="cal_sun">Sun</string>
+    <string name="cal_mon">Mon</string>
+    <string name="cal_tue">Tue</string>
+    <string name="cal_wed">Wed</string>
+    <string name="cal_thu">Thu</string>
+    <string name="cal_fri">Fri</string>
+    <string name="cal_sat">Sat</string>
+
+    <!-- Dynamic Vrats -->
+    <string name="vrat_ekadashi">Ekadashi Vrat</string>
+    <string name="vrat_pradosh">Pradosh Vrat</string>
+    <string name="vrat_sankashti">Sankashti Chaturthi</string>
+    <string name="vrat_skanda_shashthi">Skanda Shashthi Vrat</string>
+    <string name="vrat_masik_shivratri">Masik Shivratri</string>
+    <string name="vrat_purnima">Purnima Vrat</string>
+    <string name="vrat_amavasya">Amavasya</string>
+
+    <!-- Tithis -->
+    <string name="tithi_pratipada">Pratipada</string>
+    <string name="tithi_dwitiya">Dwitiya</string>
+    <string name="tithi_tritiya">Tritiya</string>
+    <string name="tithi_chaturthi">Chaturthi</string>
+    <string name="tithi_panchami">Panchami</string>
+    <string name="tithi_shashthi">Shashthi</string>
+    <string name="tithi_saptami">Saptami</string>
+    <string name="tithi_ashtami">Ashtami</string>
+    <string name="tithi_navami">Navami</string>
+    <string name="tithi_dashami">Dashami</string>
+    <string name="tithi_ekadashi">Ekadashi</string>
+    <string name="tithi_dwadashi">Dwadashi</string>
+    <string name="tithi_trayodashi">Trayodashi</string>
+    <string name="tithi_chaturdashi">Chaturdashi</string>
+    <string name="tithi_purnima">Purnima</string>
+    <string name="tithi_amavasya">Amavasya</string>
+
+    <!-- Lunar Months -->
+    <string name="month_chaitra">Chaitra</string>
+    <string name="month_vaishakha">Vaishakha</string>
+    <string name="month_jyeshtha">Jyeshtha</string>
+    <string name="month_ashadha">Ashadha</string>
+    <string name="month_shravana">Shravana</string>
+    <string name="month_bhadrapada">Bhadrapada</string>
+    <string name="month_ashwin">Ashwin</string>
+    <string name="month_kartika">Kartika</string>
+    <string name="month_margashirsha">Margashirsha</string>
+    <string name="month_pausha">Pausha</string>
+    <string name="month_magha">Magha</string>
+    <string name="month_phalguna">Phalguna</string>
+
+    <!-- Nakshatras -->
+    <string name="nak_ashwini">Ashwini</string>
+    <string name="nak_bharani">Bharani</string>
+    <string name="nak_krittika">Krittika</string>
+    <string name="nak_rohini">Rohini</string>
+    <string name="nak_mrigashira">Mrigashira</string>
+    <string name="nak_ardra">Ardra</string>
+    <string name="nak_punarvasu">Punarvasu</string>
+    <string name="nak_pushya">Pushya</string>
+    <string name="nak_ashlesha">Ashlesha</string>
+    <string name="nak_magha">Magha</string>
+    <string name="nak_purva_phalguni">Purva Phalguni</string>
+    <string name="nak_uttara_phalguni">Uttara Phalguni</string>
+    <string name="nak_hasta">Hasta</string>
+    <string name="nak_chitra">Chitra</string>
+    <string name="nak_swati">Swati</string>
+    <string name="nak_vishakha">Vishakha</string>
+    <string name="nak_anuradha">Anuradha</string>
+    <string name="nak_jyeshtha">Jyeshtha</string>
+    <string name="nak_mula">Mula</string>
+    <string name="nak_purva_ashadha">Purva Ashadha</string>
+    <string name="nak_uttara_ashadha">Uttara Ashadha</string>
+    <string name="nak_shravana">Shravana</string>
+    <string name="nak_dhanishtha">Dhanishtha</string>
+    <string name="nak_shatabhisha">Shatabhisha</string>
+    <string name="nak_purva_bhadrapada">Purva Bhadrapada</string>
+    <string name="nak_uttara_bhadrapada">Uttara Bhadrapada</string>
+    <string name="nak_revati">Revati</string>
+
+    <!-- Yogas -->
+    <string name="yoga_vishkambha">Vishkambha</string>
+    <string name="yoga_priti">Priti</string>
+    <string name="yoga_ayushman">Ayushman</string>
+    <string name="yoga_saubhagya">Saubhagya</string>
+    <string name="yoga_shobhana">Shobhana</string>
+    <string name="yoga_atiganda">Atiganda</string>
+    <string name="yoga_sukarma">Sukarma</string>
+    <string name="yoga_dhriti">Dhriti</string>
+    <string name="yoga_shula">Shula</string>
+    <string name="yoga_ganda">Ganda</string>
+    <string name="yoga_vriddhi">Vriddhi</string>
+    <string name="yoga_dhruva">Dhruva</string>
+    <string name="yoga_vyaghata">Vyaghata</string>
+    <string name="yoga_harshana">Harshana</string>
+    <string name="yoga_vajra">Vajra</string>
+    <string name="yoga_siddhi">Siddhi</string>
+    <string name="yoga_vyatipata">Vyatipata</string>
+    <string name="yoga_variyan">Variyan</string>
+    <string name="yoga_parigha">Parigha</string>
+    <string name="yoga_shiva">Shiva</string>
+    <string name="yoga_siddha">Siddha</string>
+    <string name="yoga_sadhya">Sadhya</string>
+    <string name="yoga_shubha">Shubha</string>
+    <string name="yoga_shukla">Shukla</string>
+    <string name="yoga_brahma">Brahma</string>
+    <string name="yoga_indra">Indra</string>
+    <string name="yoga_vaidhriti">Vaidhriti</string>
+</resources>
