@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256" role="img" aria-label="Udaya Panchannam icon">
+  <defs>
+    <linearGradient id="udayaBg" x1="54" y1="18" x2="54" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B2E" />
+      <stop offset="65%" stop-color="#2E2238" />
+      <stop offset="100%" stop-color="#4A2C2A" />
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="18" y="18" width="72" height="72" rx="18" ry="18" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="18" y="18" width="72" height="72" fill="url(#udayaBg)" />
+    <!-- Rising sun semicircle -->
+    <path fill="#FF9E64" d="M34,62 A20,20 0 0,1 74,62 Z" />
+    <!-- Horizon line -->
+    <path stroke="#FFD6A5" stroke-width="3.5" stroke-linecap="round" fill="none" d="M28,62 L80,62" />
+    <!-- Soft lower reflection line -->
+    <path stroke="#FFD6A5" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" fill="none" d="M38,69 L70,69" />
+    <!-- Subtle crescent moon above the horizon -->
+    <path fill="#FFF1E6" d="M54,28 A11,11 0 1,0 64,43 A8.5,8.5 0 1,1 54,28 Z" />
+  </g>
+</svg>

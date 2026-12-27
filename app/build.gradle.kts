@@ -13,16 +13,36 @@ android {
         applicationId = "com.samsara.udaya"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-beta.1"
+        versionCode = 2
+        versionName = "0.1.0-beta.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        create("release") {
+            val storeFileProp = project.findProperty("samsaraStoreFile") as String? ?: "C:/Users/Home-PC/samsara-keystore.jks"
+            val storePasswordProp = project.findProperty("samsaraStorePassword") as String? ?: System.getenv("SAMSARA_STORE_PASSWORD") ?: ""
+            val keyAliasProp = project.findProperty("samsaraKeyAlias") as String? ?: System.getenv("SAMSARA_KEY_ALIAS") ?: ""
+            val keyPasswordProp = project.findProperty("samsaraKeyPassword") as String? ?: System.getenv("SAMSARA_KEY_PASSWORD") ?: storePasswordProp
+
+            if (file(storeFileProp).exists() && storePasswordProp.isNotEmpty() && keyAliasProp.isNotEmpty()) {
+                storeFile = file(storeFileProp)
+                storePassword = storePasswordProp
+                keyAlias = keyAliasProp
+                keyPassword = keyPasswordProp
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            val releaseSigning = signingConfigs.findByName("release")
+            if (releaseSigning?.storeFile?.exists() == true && !releaseSigning.storePassword.isNullOrEmpty()) {
+                signingConfig = releaseSigning
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -50,6 +70,36 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+}
+
+afterEvaluate {
+    val projDir = projectDir
+    val vName = android.defaultConfig.versionName ?: "1.0"
+    
+    tasks.named("assembleRelease").configure {
+        doLast {
+            val apkDir = File(projDir, "build/outputs/apk/release")
+            val oldFile = File(apkDir, "app-release.apk")
+            if (oldFile.exists()) {
+                val newFile = File(apkDir, "Udaya - $vName.apk")
+                if (newFile.exists()) newFile.delete()
+                oldFile.renameTo(newFile)
+                println("Renamed APK to: ${newFile.name}")
+            }
+        }
+    }
+    tasks.named("assembleDebug").configure {
+        doLast {
+            val apkDir = File(projDir, "build/outputs/apk/debug")
+            val oldFile = File(apkDir, "app-debug.apk")
+            if (oldFile.exists()) {
+                val newFile = File(apkDir, "Udaya - $vName (Debug).apk")
+                if (newFile.exists()) newFile.delete()
+                oldFile.renameTo(newFile)
+                println("Renamed Debug APK to: ${newFile.name}")
+            }
+        }
     }
 }
 

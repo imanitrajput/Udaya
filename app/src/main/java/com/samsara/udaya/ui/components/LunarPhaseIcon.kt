@@ -13,7 +13,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.samsara.udaya.R
-import com.samsara.udaya.ui.theme.LocalUdayaAccents
+
+private val DefaultMoonLit = Color(0xFFFFDA8A)
+private val DefaultMoonShadow = Color(0xFF283044).copy(alpha = 0.85f)
+private val DefaultMoonBorder = Color(0xFF283044).copy(alpha = 0.28f)
+private val DefaultFullMoonBorder = Color(0xFF9C7228).copy(alpha = 0.35f)
 
 @DrawableRes
 fun lunarPhaseDrawableRes(illuminationPercent: Int, isWaxing: Boolean): Int {
@@ -31,15 +35,17 @@ fun lunarPhaseDrawableRes(illuminationPercent: Int, isWaxing: Boolean): Int {
 }
 
 /**
- * Renders the accurate lunar phase silhouette (New → Crescent → Quarter → Gibbous → Full → Waning)
- * directly with Compose Canvas using exact illumination % and waxing/waning direction.
+ * Renders an accurate lunar phase disc (New -> Crescent -> Quarter -> Gibbous -> Full -> Waning)
+ * with luminous contrast on both light and dark surfaces.
  */
 @Composable
 fun LunarPhaseIcon(
     illuminationPercent: Int,
     isWaxing: Boolean,
     size: Dp = 20.dp,
-    tint: Color = LocalUdayaAccents.current.moonGlow,
+    tint: Color = DefaultMoonLit,
+    shadowColor: Color = DefaultMoonShadow,
+    borderColor: Color = DefaultMoonBorder,
     modifier: Modifier = Modifier
 ) {
     val pct = (illuminationPercent.coerceIn(0, 100)) / 100f
@@ -48,11 +54,16 @@ fun LunarPhaseIcon(
         val center = Offset(this.size.width / 2f, this.size.height / 2f)
         val circleRect = Rect(center.x - r, center.y - r, center.x + r, center.y + r)
 
-        // Subtle dark disc background
-        drawCircle(color = tint.copy(alpha = 0.16f), radius = r, center = center)
+        drawCircle(color = shadowColor, radius = r, center = center)
 
         if (pct >= 0.94f) {
             drawCircle(color = tint, radius = r, center = center)
+            drawCircle(
+                color = if (borderColor == DefaultMoonBorder) DefaultFullMoonBorder else borderColor,
+                radius = r,
+                center = center,
+                style = Stroke(width = 1.dp.toPx())
+            )
         } else if (pct <= 0.06f) {
             drawCircle(
                 color = tint.copy(alpha = 0.85f),
@@ -61,28 +72,20 @@ fun LunarPhaseIcon(
                 style = Stroke(width = 1.4.dp.toPx())
             )
         } else {
-            // Draw illuminated half first (right half when waxing, left half when waning)
             val startAngle = if (isWaxing) -90f else 90f
             val path = Path().apply {
                 arcTo(circleRect, startAngle, 180f, forceMoveTo = false)
-                // Terminator ellipse half-width rx = r * |1 - 2*pct|
-                val k = 2f * pct - 1f // -1 (new) -> 0 (quarter) -> +1 (full)
+                val k = 2f * pct - 1f
                 val rx = (r * kotlin.math.abs(k)).coerceAtLeast(0.5f)
                 val innerRect = Rect(center.x - rx, center.y - r, center.x + rx, center.y + r)
-                // If waxing gibbous (k>0) or waning gibbous (k>0), sweep outward; else carve inward
-                val sweep = when {
-                    isWaxing && k > 0 -> 180f
-                    isWaxing && k <= 0 -> -180f
-                    !isWaxing && k > 0 -> 180f
-                    else -> -180f
-                }
+                val sweep = if (k > 0) 180f else -180f
                 val innerStart = if (isWaxing) 90f else -90f
                 arcTo(innerRect, innerStart, sweep, forceMoveTo = false)
                 close()
             }
             drawPath(path = path, color = tint)
             drawCircle(
-                color = tint.copy(alpha = 0.4f),
+                color = borderColor,
                 radius = r,
                 center = center,
                 style = Stroke(width = 0.9.dp.toPx())

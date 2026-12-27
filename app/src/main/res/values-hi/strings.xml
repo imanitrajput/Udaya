@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">उदय</string>
-    <string name="app_full_title">उदय पंचांग</string>
+    <string name="app_full_title">उदय पंचांगम</string>
     <string name="nav_today">आज</string>
     <string name="nav_calendar">कैलेंडर</string>
     <string name="nav_holidays">पर्व</string>
@@ -54,7 +54,12 @@
     <string name="badge_india">भारत</string>
     <string name="badge_regional">क्षेत्रीय</string>
     <string name="badge_global">सार्वजनिक</string>
+    <string name="legend_vrats">व्रत</string>
+    <string name="legend_india">भारत</string>
     <string name="legend_global">सार्वजनिक</string>
+    <string name="legend_purnima">पूर्णिमा</string>
+    <string name="legend_amavasya">अमावस्या</string>
+    <string name="selected_day">चयनित दिन</string>
     <string name="about_title">परिचय</string>
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_widgets">विजेट</string>

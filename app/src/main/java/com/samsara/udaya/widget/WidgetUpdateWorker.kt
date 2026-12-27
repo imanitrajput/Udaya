@@ -3,7 +3,6 @@ package com.samsara.udaya.widget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -35,10 +34,7 @@ object WidgetUpdateScheduler {
     private const val UNIQUE_WORK_NAME = "udaya_widget_refresh"
 
     suspend fun updateWidgetsNow(context: Context) {
-        runCatching { CompactTithiWidget().updateAll(context) }
-        runCatching { DailyPanchangWidget().updateAll(context) }
-        runCatching { SunMoonStripWidget().updateAll(context) }
-        runCatching { PanchangForecastWidget().updateAll(context) }
+        runCatching { WidgetRenderer.updateAll(context) }
     }
 
     /**

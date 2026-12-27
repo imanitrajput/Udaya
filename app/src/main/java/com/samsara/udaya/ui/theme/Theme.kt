@@ -107,7 +107,11 @@ data class UdayaAccents(
     val india: Color,
     val global: Color,
     val sunArc: Color,
-    val moonGlow: Color
+    val moonGlow: Color,
+    val auspiciousContainer: Color,
+    val onAuspiciousContainer: Color,
+    val cautionContainer: Color,
+    val onCautionContainer: Color
 )
 
 private val DarkAccents = UdayaAccents(
@@ -116,7 +120,11 @@ private val DarkAccents = UdayaAccents(
     india = Color(0xFF47C7D0),
     global = Color(0xFFA6AAC4),
     sunArc = Color(0xFFFF9E64),
-    moonGlow = Color(0xFFFFD6A5)
+    moonGlow = Color(0xFFFFD6A5),
+    auspiciousContainer = Color(0xFF202B23),
+    onAuspiciousContainer = Color(0xFFCDE2D1),
+    cautionContainer = Color(0xFF2E2223),
+    onCautionContainer = Color(0xFFE7CDCB)
 )
 
 private val LightAccents = UdayaAccents(
@@ -125,7 +133,11 @@ private val LightAccents = UdayaAccents(
     india = Color(0xFF00696F),
     global = Color(0xFF5B607A),
     sunArc = Color(0xFFD96D27),
-    moonGlow = Color(0xFF954A16)
+    moonGlow = Color(0xFF954A16),
+    auspiciousContainer = Color(0xFFE6EFE8),
+    onAuspiciousContainer = Color(0xFF223C28),
+    cautionContainer = Color(0xFFF3E6E5),
+    onCautionContainer = Color(0xFF462424)
 )
 
 val LocalUdayaAccents = staticCompositionLocalOf { DarkAccents }
@@ -252,6 +264,7 @@ fun UdayaTheme(
         else -> UdayaLightColorScheme
     }
 
+    val semanticColors = if (darkTheme) DarkAccents else LightAccents
     val accents = if (useDynamic) {
         UdayaAccents(
             vrat = colorScheme.primary,
@@ -259,10 +272,14 @@ fun UdayaTheme(
             india = colorScheme.tertiary,
             global = colorScheme.outline,
             sunArc = colorScheme.primary,
-            moonGlow = colorScheme.secondary
+            moonGlow = colorScheme.secondary,
+            auspiciousContainer = semanticColors.auspiciousContainer,
+            onAuspiciousContainer = semanticColors.onAuspiciousContainer,
+            cautionContainer = semanticColors.cautionContainer,
+            onCautionContainer = semanticColors.onCautionContainer
         )
     } else {
-        if (darkTheme) DarkAccents else LightAccents
+        semanticColors
     }
 
     CompositionLocalProvider(LocalUdayaAccents provides accents) {

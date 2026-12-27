@@ -4,4 +4,12 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <!-- Soft drop shadow for readable text on Transparent home-screen widgets -->
+    <style name="UdayaWidgetShadowText">
+        <item name="android:shadowColor">#D9000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1.5</item>
+        <item name="android:shadowRadius">5</item>
+    </style>
 </resources>

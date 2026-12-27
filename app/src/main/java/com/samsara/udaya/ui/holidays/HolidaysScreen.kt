@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,6 +29,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -88,127 +90,157 @@ fun HolidaysScreen(
             .toSortedMap()
     }
 
-    val samvatYear = state.todayPanchang?.vikramSamvat ?: (LocalDate.now().year + 57)
+    val today = remember(prefs.location.javaZoneId) {
+        LocalDate.now(prefs.location.javaZoneId)
+    }
+    val samvatYear = state.todayPanchang?.vikramSamvat ?: (today.year + 57)
 
-    LazyColumn(
+    // Find the first list index at or after today so older events stay accessible by scrolling up
+    val firstUpcomingIndex = remember(grouped, today) {
+        var idx = 0
+        var target: Int? = null
+        for ((_, list) in grouped) {
+            val headerIdx = idx
+            idx++ // month header
+            for ((itemOffset, item) in list.withIndex()) {
+                if (target == null && !item.date.isBefore(today)) {
+                    target = if (itemOffset == 0) headerIdx else idx
+                }
+                idx++
+            }
+            if (target != null) break
+        }
+        target ?: 0
+    }
+
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(grouped.isNotEmpty(), selectedFilter, query.isBlank()) {
+        if (grouped.isNotEmpty()) {
+            listState.scrollToItem(if (query.isBlank()) firstUpcomingIndex else 0)
+        }
+    }
+
+    Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 112.dp),
+            .padding(horizontal = 16.dp)
+            .padding(top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            UdayaTopBar(
-                cityLabel = prefs.location.displayName,
-                dataSource = state.todayPanchang?.dataSource ?: DataSource.LOCAL,
-                isSyncing = state.isSyncing,
-                showThemeToggle = false,
-                onCityClick = onCityClick,
-                onSyncClick = onSyncClick,
-                onThemeToggle = {},
-                onSettingsClick = onSettingsClick
+        UdayaTopBar(
+            cityLabel = prefs.location.displayName,
+            dataSource = state.todayPanchang?.dataSource ?: DataSource.LOCAL,
+            isSyncing = state.isSyncing,
+            showThemeToggle = false,
+            onCityClick = onCityClick,
+            onSyncClick = onSyncClick,
+            onThemeToggle = {},
+            onSettingsClick = onSettingsClick
+        )
+
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = stringResource(R.string.holidays_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = "2026–2027 · Vikram Samvat $samvatYear",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = stringResource(R.string.holidays_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text(stringResource(R.string.holidays_search_hint)) },
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            singleLine = true,
+            shape = CircleShape,
+            colors = OutlinedTextFieldDefaults.colors(
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                focusedBorderColor = MaterialTheme.colorScheme.primary
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            HolidayFilterChip.entries.forEach { chip ->
+                val selected = chip == selectedFilter
+                FilterChip(
+                    selected = selected,
+                    onClick = { selectedFilter = chip },
+                    label = { Text(stringResource(chip.labelRes)) },
+                    leadingIcon = if (selected) {
+                        {
+                            Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    } else null,
+                    shape = CircleShape,
+                    colors = FilterChipDefaults.filterChipColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    ),
+                    border = null
                 )
-                Text(
-                    text = "2026–2027 · Vikram Samvat $samvatYear",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
         }
 
-        item {
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text(stringResource(R.string.holidays_search_hint)) },
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                singleLine = true,
-                shape = CircleShape,
-                colors = OutlinedTextFieldDefaults.colors(
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    focusedBorderColor = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                HolidayFilterChip.entries.forEach { chip ->
-                    val selected = chip == selectedFilter
-                    FilterChip(
-                        selected = selected,
-                        onClick = { selectedFilter = chip },
-                        label = { Text(stringResource(chip.labelRes)) },
-                        leadingIcon = if (selected) {
-                            {
-                                Icon(
-                                    imageVector = Icons.Outlined.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        } else null,
-                        shape = CircleShape,
-                        colors = FilterChipDefaults.filterChipColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ),
-                        border = null
-                    )
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 112.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (grouped.isEmpty()) {
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.holidays_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(20.dp)
+                        )
+                    }
                 }
-            }
-        }
-
-        if (grouped.isEmpty()) {
-            item {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = stringResource(R.string.holidays_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(20.dp)
-                    )
-                }
-            }
-        } else {
-            grouped.forEach { (yearMonth, list) ->
-                item(key = "hdr_$yearMonth") {
-                    Text(
-                        text = LocaleHelper.formatMonthYear(yearMonth.atDay(1), prefs.language),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(start = 4.dp, top = 8.dp)
-                    )
-                }
-                items(list, key = { it.id }) { item ->
-                    HolidayRowCard(
-                        item = item,
-                        onClick = { onHolidayClick(item.date) }
-                    )
+            } else {
+                grouped.forEach { (yearMonth, list) ->
+                    item(key = "hdr_$yearMonth") {
+                        Text(
+                            text = LocaleHelper.formatMonthYear(yearMonth.atDay(1), prefs.language),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 4.dp, top = 8.dp)
+                        )
+                    }
+                    items(list, key = { it.id }) { item ->
+                        HolidayRowCard(
+                            item = item,
+                            onClick = { onHolidayClick(item.date) }
+                        )
+                    }
                 }
             }
         }

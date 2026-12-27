@@ -116,15 +116,14 @@
 
     <!-- Widgets -->
     <string name="widget_compact_title">Udaya Compact Tithi</string>
-    <string name="widget_compact_desc">2×2 glanceable date, lunar month, and Tithi pill</string>
+    <string name="widget_compact_desc">2×2 glanceable date, lunar month, and Tithi</string>
     <string name="widget_daily_title">Udaya Daily Panchang</string>
-    <string name="widget_daily_desc">4×2 Tithi, Nakshatra, sunrise/sunset, and observance card</string>
+    <string name="widget_daily_desc">4×2 Tithi, sunrise/sunset, and observance card</string>
     <string name="widget_strip_title">Udaya Sun &amp; Moon Strip</string>
-    <string name="widget_strip_desc">4×1 slim bar with lunar phase, Tithi, sunrise, and moonrise</string>
+    <string name="widget_strip_desc">4×1 slim bar with lunar phase, Tithi, date, sunrise, and moonrise</string>
     <string name="widget_almanac_title">Udaya Almanac &amp; Upcoming</string>
-    <string name="widget_almanac_desc">4×3 full Panchang card with sun/moon timings, Muhurat, and upcoming festivals</string>
+    <string name="widget_almanac_desc">4×3 Panchang card with sun/moon timings, Rahu Kaal, and upcoming festivals</string>
     <string name="widget_preview_title">Home Screen Widgets</string>
-    <string name="widget_preview_subtitle">Jetpack Glance · Material You</string>
     <string name="widget_bg_label">Widget Background</string>
     <string name="widget_bg_light">Light</string>
     <string name="widget_bg_dark">Dark</string>
@@ -136,6 +135,8 @@
     <string name="legend_vrats">Vrats</string>
     <string name="legend_india">India</string>
     <string name="legend_global">Public</string>
+    <string name="legend_purnima">Purnima</string>
+    <string name="legend_amavasya">Amavasya</string>
     <string name="selected_day">Selected Day</string>
     <string name="cal_sun">Sun</string>
     <string name="cal_mon">Mon</string>

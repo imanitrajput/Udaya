@@ -237,19 +237,22 @@ private fun HeroPanchangCard(
                     )
                 }
 
-                Column(horizontalAlignment = Alignment.End) {
-                    CelestialHorizonGraphic(
-                        dayProgress = dayProgress,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(start = 12.dp)
+                ) {
+                    LunarPhaseIcon(
                         illuminationPercent = panchang.moonIlluminationPercent,
-                        isWaxing = panchang.isWaxing
+                        isWaxing = panchang.isWaxing,
+                        size = 44.dp
                     )
-                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = stringResource(
                             if (panchang.isWaxing) R.string.waxing_percent else R.string.waning_percent,
                             panchang.moonIlluminationPercent
                         ),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -272,13 +275,13 @@ private fun HeroPanchangCard(
                     ) {
                         Text(
                             text = "$primaryMonth · $primaryPaksha",
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         if (showDevanagariSub) {
                             Text(
                                 text = "$subMonth · $subPaksha",
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -349,21 +352,12 @@ private fun HeroPanchangCard(
                     }
                 }
 
-                Box(
+                CelestialHorizonGraphic(
+                    dayProgress = dayProgress,
                     modifier = Modifier
                         .weight(1f)
-                        .height(4.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(dayProgress.coerceAtLeast(0.06f))
-                            .height(4.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primaryContainer)
-                    )
-                }
+                        .height(34.dp)
+                )
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -406,7 +400,10 @@ private fun HeroPanchangCard(
                     LunarPhaseIcon(
                         illuminationPercent = panchang.moonIlluminationPercent,
                         isWaxing = panchang.isWaxing,
-                        size = 20.dp
+                        size = 20.dp,
+                        tint = accents.moonGlow,
+                        shadowColor = accents.moonGlow.copy(alpha = 0.16f),
+                        borderColor = accents.moonGlow.copy(alpha = 0.4f)
                     )
                     Column {
                         Text(
@@ -539,6 +536,7 @@ private fun PanchangDetailsSection(
             )
         }
 
+        val accents = LocalUdayaAccents.current
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -547,6 +545,8 @@ private fun PanchangDetailsSection(
                 label = stringResource(R.string.rahu_kaal),
                 value = rahuRange,
                 subtitle = stringResource(R.string.rahu_kaal_hint),
+                containerColor = accents.cautionContainer,
+                contentColor = accents.onCautionContainer,
                 compactValue = true,
                 modifier = Modifier.weight(1f)
             )
@@ -554,7 +554,8 @@ private fun PanchangDetailsSection(
                 label = stringResource(R.string.abhijit_muhurat),
                 value = abhijitRange,
                 subtitle = stringResource(R.string.abhijit_hint),
-                isHighlighted = true,
+                containerColor = accents.auspiciousContainer,
+                contentColor = accents.onAuspiciousContainer,
                 compactValue = true,
                 modifier = Modifier.weight(1f)
             )
@@ -594,21 +595,14 @@ private fun DetailTile(
     value: String,
     subtitle: String,
     modifier: Modifier = Modifier,
-    isHighlighted: Boolean = false,
+    containerColor: androidx.compose.ui.graphics.Color? = null,
+    contentColor: androidx.compose.ui.graphics.Color? = null,
     compactValue: Boolean = false
 ) {
-    val container = if (isHighlighted) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainer
-    }
-    val content = if (isHighlighted) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-    val subColor = if (isHighlighted) {
-        MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+    val container = containerColor ?: MaterialTheme.colorScheme.surfaceContainer
+    val content = contentColor ?: MaterialTheme.colorScheme.onSurface
+    val subColor = if (contentColor != null) {
+        contentColor.copy(alpha = 0.80f)
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant
     }

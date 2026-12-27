@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.samsara.udaya.R
 import com.samsara.udaya.domain.model.AppLanguage
 import com.samsara.udaya.domain.model.DailyPanchang
@@ -263,37 +264,78 @@ fun CalendarScreen(
                     }
 
                     Spacer(modifier = Modifier.height(4.dp))
-                    // Legend
-                    Row(
+                    // Legend (two compact scannable rows)
+                    val accents = LocalUdayaAccents.current
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(top = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        val accents = LocalUdayaAccents.current
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp)
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(
-                                imageVector = Icons.Filled.Star,
-                                contentDescription = null,
-                                tint = accents.sunArc,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Text(
-                                text = stringResource(R.string.major_festival_legend),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0xFFFFDA8A))
+                                        .border(0.75.dp, Color(0xFF9C7228).copy(alpha = 0.45f), CircleShape)
+                                )
+                                Text(
+                                    text = stringResource(R.string.legend_purnima),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .clip(CircleShape)
+                                        .border(1.2.dp, MaterialTheme.colorScheme.onSurfaceVariant, CircleShape)
+                                )
+                                Text(
+                                    text = stringResource(R.string.legend_amavasya),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
-                        Spacer(modifier = Modifier.size(12.dp))
-                        LegendItem(color = accents.vrat, label = stringResource(R.string.legend_vrats))
-                        Spacer(modifier = Modifier.size(12.dp))
-                        LegendItem(color = accents.india, label = stringResource(R.string.legend_india))
-                        Spacer(modifier = Modifier.size(12.dp))
-                        LegendItem(color = accents.global, label = stringResource(R.string.legend_global))
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Star,
+                                    contentDescription = null,
+                                    tint = accents.sunArc,
+                                    modifier = Modifier.size(11.dp)
+                                )
+                                Text(
+                                    text = stringResource(R.string.major_festival_legend),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            LegendItem(color = accents.vrat, label = stringResource(R.string.legend_vrats))
+                            LegendItem(color = accents.india, label = stringResource(R.string.legend_india))
+                            LegendItem(color = accents.global, label = stringResource(R.string.legend_global))
+                        }
                     }
                 }
             }
@@ -370,44 +412,40 @@ private fun CalendarDayCell(
             .background(bgColor)
             .clickable(onClick = onClick)
             .alpha(if (inCurrentMonth) 1f else 0.45f)
-            .padding(vertical = 7.dp, horizontal = 2.dp),
+            .padding(vertical = 8.dp, horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Text(
             text = date.dayOfMonth.toString(),
-            style = if (isToday || isSelected) {
-                MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-            } else {
-                MaterialTheme.typography.bodyMedium
-            },
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 17.sp,
+                lineHeight = 20.sp,
+                fontWeight = if (isToday || isSelected) FontWeight.Bold else FontWeight.SemiBold
+            ),
             color = textColor
         )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        Box(
+            modifier = Modifier.height(10.dp),
+            contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = panchang?.tithi?.shortCode ?: "",
-                style = MaterialTheme.typography.labelSmall,
-                color = subColor,
-                maxLines = 1
-            )
             when {
                 panchang?.tithi?.isAmavasya == true -> {
                     Box(
                         modifier = Modifier
-                            .size(6.dp)
+                            .size(8.dp)
                             .clip(CircleShape)
-                            .border(1.dp, textColor, CircleShape)
+                            .background(Color(0xFF283044).copy(alpha = 0.22f))
+                            .border(1.2.dp, textColor.copy(alpha = 0.85f), CircleShape)
                     )
                 }
                 panchang?.tithi?.isPurnima == true -> {
                     Box(
                         modifier = Modifier
-                            .size(6.dp)
+                            .size(8.dp)
                             .clip(CircleShape)
-                            .background(accents.moonGlow)
+                            .background(Color(0xFFFFDA8A))
+                            .border(0.8.dp, Color(0xFF9C7228).copy(alpha = 0.45f), CircleShape)
                     )
                 }
             }
@@ -671,47 +709,48 @@ private fun SelectedDayDetailContent(
             }
         }
 
+        val detailAccents = LocalUdayaAccents.current
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = detailAccents.cautionContainer,
                 modifier = Modifier.weight(1f)
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
                         text = stringResource(R.string.rahu_kaal),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = detailAccents.onCautionContainer.copy(alpha = 0.80f)
                     )
                     Text(
                         text = "${LocaleHelper.formatTime(panchang.rahuKaal.start, zone).replace(' ', '\u00A0')} – ${
                             LocaleHelper.formatTime(panchang.rahuKaal.end, zone).replace(' ', '\u00A0')
                         }",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = detailAccents.onCautionContainer
                     )
                 }
             }
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = detailAccents.auspiciousContainer,
                 modifier = Modifier.weight(1f)
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text(
                         text = stringResource(R.string.abhijit_muhurat),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                        color = detailAccents.onAuspiciousContainer.copy(alpha = 0.80f)
                     )
                     Text(
                         text = "${LocaleHelper.formatTime(panchang.abhijitMuhurat.start, zone).replace(' ', '\u00A0')} – ${
                             LocaleHelper.formatTime(panchang.abhijitMuhurat.end, zone).replace(' ', '\u00A0')
                         }",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                        color = detailAccents.onAuspiciousContainer
                     )
                 }
             }
