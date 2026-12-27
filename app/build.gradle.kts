@@ -21,12 +21,21 @@ android {
 
     signingConfigs {
         create("release") {
-            val storeFileProp = project.findProperty("samsaraStoreFile") as String? ?: "C:/Users/Home-PC/samsara-keystore.jks"
-            val storePasswordProp = project.findProperty("samsaraStorePassword") as String? ?: System.getenv("SAMSARA_STORE_PASSWORD") ?: ""
-            val keyAliasProp = project.findProperty("samsaraKeyAlias") as String? ?: System.getenv("SAMSARA_KEY_ALIAS") ?: ""
-            val keyPasswordProp = project.findProperty("samsaraKeyPassword") as String? ?: System.getenv("SAMSARA_KEY_PASSWORD") ?: storePasswordProp
+            val storeFileProp = (project.findProperty("samsaraStoreFile") as String?)
+                ?: System.getenv("SAMSARA_STORE_FILE")
+            val storePasswordProp = (project.findProperty("samsaraStorePassword") as String?)
+                ?: System.getenv("SAMSARA_STORE_PASSWORD")
+                ?: ""
+            val keyAliasProp = (project.findProperty("samsaraKeyAlias") as String?)
+                ?: System.getenv("SAMSARA_KEY_ALIAS")
+                ?: ""
+            val keyPasswordProp = (project.findProperty("samsaraKeyPassword") as String?)
+                ?: System.getenv("SAMSARA_KEY_PASSWORD")
+                ?: storePasswordProp
 
-            if (file(storeFileProp).exists() && storePasswordProp.isNotEmpty() && keyAliasProp.isNotEmpty()) {
+            if (!storeFileProp.isNullOrBlank() && file(storeFileProp).exists() &&
+                storePasswordProp.isNotEmpty() && keyAliasProp.isNotEmpty()
+            ) {
                 storeFile = file(storeFileProp)
                 storePassword = storePasswordProp
                 keyAlias = keyAliasProp
